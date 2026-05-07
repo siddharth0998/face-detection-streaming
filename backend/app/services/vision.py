@@ -44,6 +44,18 @@ def process_frame(frame_bytes: bytes) -> tuple[bytes, dict | None]:
             y = int(bboxC.ymin * ih)
             w = int(bboxC.width * iw)
             h = int(bboxC.height * ih)
+
+            padding = 0.30
+            x_pad = w * padding
+            y_pad = h * padding
+
+            x = int(x - (x_pad / 2))
+            y = int(y - (y_pad / 2))
+            w = int(w + x_pad)
+            h = int(h + y_pad)
+
+            x = max(0, x)
+            y = max(0, y)
             
             # Format data for our Postgres database schema
             roi_data = {"x_min": x, "y_min": y, "width": w, "height": h}
